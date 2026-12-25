@@ -1,0 +1,99 @@
+{
+  "n_rows": 303,
+  "missing": {
+    "age": 0,
+    "sex": 0,
+    "cp": 0,
+    "trestbps": 0,
+    "chol": 0,
+    "fbs": 0,
+    "restecg": 0,
+    "thalach": 0,
+    "exang": 0,
+    "oldpeak": 0,
+    "slope": 0,
+    "ca": 4,
+    "thal": 2,
+    "num": 0
+  },
+  "class_counts": {
+    "0": 164,
+    "1": 139
+  },
+  "sex_counts": {
+    "0": 97,
+    "1": 206
+  },
+  "n_train": 242,
+  "n_test": 61,
+  "best_params": {
+    "clf__max_depth": 5,
+    "clf__max_features": "sqrt",
+    "clf__min_samples_leaf": 1,
+    "clf__n_estimators": 200
+  },
+  "best_grid_f1": 0.7981414819668992,
+  "chosen": "KNN",
+  "kept": [
+    "Logistic Regression",
+    "Random Forest",
+    "SVM",
+    "KNN",
+    "Random Forest (tuned)"
+  ],
+  "best_cv_accuracy": 0.8263605442176871,
+  "top_features": [
+    [
+      "cp",
+      0.13278858514407998
+    ],
+    [
+      "thalach",
+      0.12631113709484135
+    ],
+    [
+      "thal",
+      0.12183739338278028
+    ],
+    [
+      "oldpeak",
+      0.09678180055272093
+    ],
+    [
+      "ca",
+      0.09479414755213059
+    ],
+    [
+      "chol",
+      0.09273784276574952
+    ],
+    [
+      "age",
+      0.09047949955757748
+    ],
+    [
+      "trestbps",
+      0.07180315313123176
+    ],
+    [
+      "exang",
+      0.06025247183969776
+    ],
+    [
+      "sex",
+      0.04093247191915863
+    ],
+    [
+      "slope",
+      0.03851930221935292
+    ],
+    [
+      "restecg",
+      0.022317259795570782
+    ],
+    [
+      "fbs",
+      0.010444935045108017
+    ]
+  ]
+}
