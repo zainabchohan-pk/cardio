@@ -13,6 +13,14 @@ st.set_page_config(page_title="CardioCheck", page_icon="❤️", layout="wide")
 
 @st.cache_resource
 def get_bundle():
+    """Load the trained bundle; if it is missing (e.g. on a fresh deployment), train it once."""
+    if not cc.BUNDLE_PATH.exists():
+        if not cc.DATA_PATH.exists():
+            st.error(f"Dataset not found: {cc.DATA_PATH.name}. Add it to the repository next to app.py.")
+            st.stop()
+        import train  # reuse the training pipeline instead of duplicating it
+        with st.spinner("No trained model found. Training the models now (first run only, about 1-3 minutes)..."):
+            train.main()
     return cc.load_bundle()
 
 
@@ -72,7 +80,7 @@ def show_comparison(bundle):
     test = bundle["test_table"][["accuracy", "precision", "recall", "f1"]].astype(float)
     test.columns = ["Test Accuracy", "Test Precision", "Test Recall", "Test F1"]
     table = test.join(bundle["cv_table"])
-    st.dataframe(table.round(3), use_container_width=True)
+    st.dataframe(table.round(3), width="stretch")
     st.caption("Test metrics use threshold 0.50. CV = stratified 5-fold on the training set.")
 
 
